@@ -1,0 +1,23 @@
+{
+  "model_info": {
+    "type": "RandomForestRegressor",
+    "version": "1.0",
+    "created_date": "2025-09-26 04:26:02"
+  },
+  "performance_metrics": {
+    "r2_score": 0.7009312744998916,
+    "rmse": 0.2830553017960698,
+    "feature_count": 20,
+    "training_samples": 960
+  },
+  "top_factors": [
+    "HighPerformer",
+    "EmpEnvironmentSatisfaction",
+    "YearsSinceLastPromotion"
+  ],
+  "business_rules": {
+    "hiring_threshold_excellent": 3.5,
+    "hiring_threshold_good": 3.0,
+    "hiring_threshold_moderate": 2.5
+  }
+}
