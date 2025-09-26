@@ -20,123 +20,105 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# Improved CSS with better contrast and visibility
+# Clean, targeted CSS for better visibility
 st.markdown("""
 <style>
-    .main {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-        min-height: 100vh;
-    }
+    /* Main app background */
     .stApp {
-        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        background-color: #f8f9fa;
     }
-    .main-header {
-        font-size: 2.5rem;
-        color: #2c3e50;
-        text-align: center;
-        margin-bottom: 2rem;
-        font-weight: bold;
-        text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+    
+    /* Headers with good contrast */
+    h1, h2, h3, h4, h5, h6 {
+        color: #2c3e50 !important;
     }
+    
+    /* Regular text */
+    .stMarkdown, .stText, .stWrite {
+        color: #2c3e50 !important;
+    }
+    
+    /* Metric cards */
     .metric-card {
         background: linear-gradient(135deg, #3498db 0%, #2c3e50 100%);
         padding: 1.2rem;
         border-radius: 15px;
-        color: white;
+        color: white !important;
         text-align: center;
         margin: 0.5rem 0;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
         border: 1px solid rgba(255, 255, 255, 0.2);
     }
+    
     .metric-card h3 {
-        color: white;
+        color: white !important;
         font-weight: bold;
         margin-bottom: 0.5rem;
     }
+    
     .metric-card p {
-        color: #ecf0f1;
+        color: #ecf0f1 !important;
         margin-bottom: 0;
     }
+    
+    /* Info boxes */
     .insight-box {
-        background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+        background: white;
         padding: 1.5rem;
         border-radius: 12px;
         border-left: 4px solid #3498db;
         margin: 1rem 0;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         color: #2c3e50;
+        border: 1px solid #e0e0e0;
     }
-    .insight-box h4 {
-        color: #2c3e50;
-        border-bottom: 2px solid #3498db;
-        padding-bottom: 0.5rem;
-    }
-    .insight-box ul {
-        color: #34495e;
-    }
+    
     .warning-box {
-        background: linear-gradient(135deg, #fff3cd 0%, #ffeaa7 100%);
+        background: #fff3cd;
         padding: 1.5rem;
         border-radius: 12px;
         border-left: 4px solid #e74c3c;
         margin: 1rem 0;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         color: #8B4513;
+        border: 1px solid #ffd700;
     }
-    .warning-box h4 {
-        color: #c0392b;
-    }
+    
     .success-box {
-        background: linear-gradient(135deg, #d1edff 0%, #a8e6cf 100%);
+        background: #d1edff;
         padding: 1.5rem;
         border-radius: 12px;
         border-left: 4px solid #27ae60;
         margin: 1rem 0;
         box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         color: #155724;
+        border: 1px solid #28a745;
     }
-    .success-box h4 {
-        color: #27ae60;
+    
+    /* Sidebar improvements */
+    .css-1d391kg {
+        background-color: #ecf0f1 !important;
     }
-    .nav-button {
-        background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    
+    /* Button styling */
+    .stButton button {
+        background-color: #3498db;
         color: white;
-        padding: 0.8rem 1.5rem;
-        border-radius: 25px;
-        margin: 0.3rem 0;
-        text-align: center;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        border: none;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-        font-weight: bold;
+        border: 1px solid #2980b9;
     }
-    .nav-button:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
-        background: linear-gradient(135deg, #2980b9 0%, #2471a3 100%);
-    }
-    .sidebar .sidebar-content {
-        background: linear-gradient(135deg, #ecf0f1 0%, #bdc3c7 100%);
-    }
-    /* Ensure all text is readable */
-    .stMarkdown, .stText, .stWrite {
+    
+    /* Form elements */
+    .stTextInput input, .stNumberInput input, .stSelectbox select {
+        background-color: white !important;
         color: #2c3e50 !important;
     }
-    h1, h2, h3, h4, h5, h6 {
-        color: #2c3e50 !important;
+    
+    /* Table styling */
+    .stTable {
+        background-color: white !important;
     }
-    .stSelectbox label, .stSlider label, .stNumberInput label {
-        color: #2c3e50 !important;
-        font-weight: bold;
-    }
-    .stDataFrame {
-        color: #2c3e50 !important;
-    }
-    /* Plotly chart text color improvements */
-    .js-plotly-plot .plotly .main-svg {
-        background-color: transparent !important;
-    }
+    
+    /* Remove the overly aggressive global styles */
 </style>
 """, unsafe_allow_html=True)
 
@@ -243,10 +225,24 @@ def predict_performance(employee_data):
         'confidence': confidence
     }
 
+# Function to configure plotly charts for better visibility
+def configure_plotly_chart(fig, title):
+    """Configure plotly chart for consistent styling and visibility"""
+    fig.update_layout(
+        plot_bgcolor='white',
+        paper_bgcolor='white',
+        font=dict(color='#2c3e50', size=12),
+        title=dict(text=title, font=dict(color='#2c3e50', size=16)),
+        xaxis=dict(title_font=dict(color='#2c3e50'), tickfont=dict(color='#2c3e50')),
+        yaxis=dict(title_font=dict(color='#2c3e50'), tickfont=dict(color='#2c3e50')),
+        legend=dict(font=dict(color='#2c3e50'))
+    )
+    return fig
+
 # Main dashboard function
 def main():
     # Header
-    st.markdown('<h1 class="main-header">INX Future Inc - Employee Performance Analytics Dashboard</h1>', 
+    st.markdown('<h1 style="color: #2c3e50; text-align: center;">INX Future Inc - Employee Performance Analytics Dashboard</h1>', 
                 unsafe_allow_html=True)
     
     # Load data
@@ -361,12 +357,7 @@ def show_executive_overview(df):
             title="Performance Rating Distribution",
             color_discrete_sequence=['#3498db']
         )
-        fig_hist.update_layout(
-            showlegend=False,
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#2c3e50')
-        )
+        fig_hist = configure_plotly_chart(fig_hist, "Performance Rating Distribution")
         st.plotly_chart(fig_hist, use_container_width=True)
     
     with col2:
@@ -378,13 +369,7 @@ def show_executive_overview(df):
             color=dept_perf.values,
             color_continuous_scale='RdYlGn'
         )
-        fig_bar.update_layout(
-            showlegend=False, 
-            coloraxis_showscale=False,
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#2c3e50')
-        )
+        fig_bar = configure_plotly_chart(fig_bar, "Average Performance by Department")
         st.plotly_chart(fig_bar, use_container_width=True)
     
     # Key insights
@@ -477,21 +462,13 @@ def show_department_analysis(df):
             # Box plot of performance by department
             fig_box = px.box(df, x='EmpDepartment', y='PerformanceRating',
                             title="Performance Distribution by Department")
-            fig_box.update_layout(
-                plot_bgcolor='rgba(0,0,0,0)',
-                paper_bgcolor='rgba(0,0,0,0)',
-                font=dict(color='#2c3e50')
-            )
+            fig_box = configure_plotly_chart(fig_box, "Performance Distribution by Department")
             fig_box.update_xaxes(tickangle=45)
         else:
             # Histogram for selected department
             fig_box = px.histogram(dept_data, x='PerformanceRating', nbins=15,
                                   title=f"Performance Distribution - {selected_dept}")
-            fig_box.update_layout(
-                plot_bgcolor='rgba(0,0,0,0)',
-                paper_bgcolor='rgba(0,0,0,0)',
-                font=dict(color='#2c3e50')
-            )
+            fig_box = configure_plotly_chart(fig_box, f"Performance Distribution - {selected_dept}")
         
         st.plotly_chart(fig_box, use_container_width=True)
     
@@ -514,11 +491,9 @@ def show_department_analysis(df):
             fig_satisfaction.update_layout(
                 title="Satisfaction Metrics by Department",
                 barmode='group',
-                xaxis_tickangle=45,
-                plot_bgcolor='rgba(0,0,0,0)',
-                paper_bgcolor='rgba(0,0,0,0)',
-                font=dict(color='#2c3e50')
+                xaxis_tickangle=45
             )
+            fig_satisfaction = configure_plotly_chart(fig_satisfaction, "Satisfaction Metrics by Department")
         else:
             # Radar chart for selected department
             categories = ['Job Satisfaction', 'Environment Satisfaction', 'Work-Life Balance']
@@ -541,11 +516,9 @@ def show_department_analysis(df):
                 polar=dict(
                     radialaxis=dict(visible=True, range=[1, 4])
                 ),
-                title=f"Satisfaction Profile - {selected_dept}",
-                plot_bgcolor='rgba(0,0,0,0)',
-                paper_bgcolor='rgba(0,0,0,0)',
-                font=dict(color='#2c3e50')
+                title=f"Satisfaction Profile - {selected_dept}"
             )
+            fig_satisfaction = configure_plotly_chart(fig_satisfaction, f"Satisfaction Profile - {selected_dept}")
         
         st.plotly_chart(fig_satisfaction, use_container_width=True)
     
@@ -595,13 +568,7 @@ def show_performance_insights(df):
         color_continuous_scale='RdBu',
         aspect='auto'
     )
-    fig_heatmap.update_layout(
-        width=800, 
-        height=600,
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(color='#2c3e50')
-    )
+    fig_heatmap = configure_plotly_chart(fig_heatmap, "Feature Correlation Matrix")
     st.plotly_chart(fig_heatmap, use_container_width=True)
     
     # Top correlations with performance
@@ -617,14 +584,14 @@ def show_performance_insights(df):
             st.write(f"{color} **{feature}**: {corr:.3f} ({direction})")
     
     with col2:
-        # Performance vs satisfaction without trendline to avoid statsmodels dependency
+        # Performance vs satisfaction
         fig_scatter = px.scatter(
             df, x='OverallSatisfactionScore', y='PerformanceRating',
             title="Performance vs Overall Satisfaction",
             opacity=0.6,
-            color='EmpDepartment'  # Add color coding by department
+            color='EmpDepartment'
         )
-        # Add a simple trend indication without statsmodels
+        # Add a simple trend indication
         from scipy import stats
         slope, intercept, r_value, p_value, std_err = stats.linregress(
             df['OverallSatisfactionScore'], df['PerformanceRating']
@@ -640,11 +607,7 @@ def show_performance_insights(df):
             name=f'Trend Line (R²={r_value**2:.3f})',
             line=dict(color='red', dash='dash')
         ))
-        fig_scatter.update_layout(
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#2c3e50')
-        )
+        fig_scatter = configure_plotly_chart(fig_scatter, "Performance vs Overall Satisfaction")
         st.plotly_chart(fig_scatter, use_container_width=True)
     
     # Performance trends
@@ -664,11 +627,7 @@ def show_performance_insights(df):
             df, x=analysis_factor, y='PerformanceRating',
             title=f"Performance Distribution by {analysis_factor}"
         )
-        fig_factor.update_layout(
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#2c3e50')
-        )
+        fig_factor = configure_plotly_chart(fig_factor, f"Performance Distribution by {analysis_factor}")
         st.plotly_chart(fig_factor, use_container_width=True)
     
     with col2:
@@ -710,11 +669,7 @@ def show_performance_insights(df):
             color=hp_by_dept['Percentage'],
             color_continuous_scale='Viridis'
         )
-        fig_hp_dept.update_layout(
-            plot_bgcolor='rgba(0,0,0,0)',
-            paper_bgcolor='rgba(0,0,0,0)',
-            font=dict(color='#2c3e50')
-        )
+        fig_hp_dept = configure_plotly_chart(fig_hp_dept, "High Performer Percentage by Department")
         st.plotly_chart(fig_hp_dept, use_container_width=True)
 
 def show_predictive_analytics(df):
@@ -756,11 +711,7 @@ def show_predictive_analytics(df):
         color='Importance',
         color_continuous_scale='Blues'
     )
-    fig_importance.update_layout(
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(color='#2c3e50')
-    )
+    fig_importance = configure_plotly_chart(fig_importance, "Top 10 Feature Importance Scores")
     st.plotly_chart(fig_importance, use_container_width=True)
     
     # Performance prediction simulation
@@ -827,11 +778,7 @@ def show_predictive_analytics(df):
     )
     fig_attrition.add_hline(y=df['Attrition'].eq('Yes').mean() * 100, 
                            line_dash="dash", annotation_text="Overall Attrition Rate")
-    fig_attrition.update_layout(
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(color='#2c3e50')
-    )
+    fig_attrition = configure_plotly_chart(fig_attrition, "Attrition Risk by Performance Level")
     st.plotly_chart(fig_attrition, use_container_width=True)
 
 def show_assessment_tool(df):
@@ -1154,11 +1101,7 @@ def show_hr_recommendations(df):
         title="Implementation Timeline and Resource Allocation",
         labels={'value': 'Resource Intensity', 'variable': 'Priority Level'}
     )
-    fig_timeline.update_layout(
-        plot_bgcolor='rgba(0,0,0,0)',
-        paper_bgcolor='rgba(0,0,0,0)',
-        font=dict(color='#2c3e50')
-    )
+    fig_timeline = configure_plotly_chart(fig_timeline, "Implementation Timeline and Resource Allocation")
     st.plotly_chart(fig_timeline, use_container_width=True)
     
     # Success metrics
@@ -1187,3 +1130,4 @@ def show_hr_recommendations(df):
 # Run the main function
 if __name__ == "__main__":
     main()
+
